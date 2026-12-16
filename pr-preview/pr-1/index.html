@@ -26,6 +26,10 @@
         --muted: #5b6478;
         --border: #dde1ec;
         --accent: #4f46e5;
+        --accent-soft: #eef0ff;
+        --glow: rgb(79 70 229 / 0.14);
+        --shadow: 0 1px 2px rgb(16 24 40 / 0.05), 0 4px 12px rgb(16 24 40 / 0.05);
+        --shadow-hover: 0 2px 4px rgb(16 24 40 / 0.06), 0 14px 32px rgb(16 24 40 / 0.12);
         --upcoming: #15803d;
         --upcoming-soft: #e9f9ef;
         --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -39,6 +43,10 @@
           --muted: #9aa3b8;
           --border: #2c3245;
           --accent: #818cf8;
+          --accent-soft: #232845;
+          --glow: rgb(129 140 248 / 0.16);
+          --shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+          --shadow-hover: 0 14px 32px rgb(0 0 0 / 0.45);
           --upcoming: #4ade80;
           --upcoming-soft: #16321f;
         }
@@ -48,32 +56,51 @@
       }
       body {
         margin: 0;
-        background: var(--bg);
+        background:
+          radial-gradient(60rem 28rem at 50% -8rem, var(--glow), transparent 70%),
+          var(--bg);
         color: var(--text);
         font-family: var(--font);
-        line-height: 1.55;
+        line-height: 1.6;
       }
       a {
         color: var(--accent);
+        text-underline-offset: 0.15em;
       }
       header,
       main,
       footer {
         max-width: 960px;
         margin: 0 auto;
-        padding: 0 1rem;
+        padding: 0 1.25rem;
       }
       header {
-        padding-top: 3.5rem;
-        padding-bottom: 1.5rem;
+        padding-top: 4.5rem;
+        padding-bottom: 2rem;
         text-align: center;
       }
+      .eyebrow {
+        display: inline-block;
+        margin: 0 0 1rem;
+        padding: 0.25rem 0.8rem;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--card);
+        color: var(--muted);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
       h1 {
-        margin: 0 0 0.75rem;
-        font-size: clamp(2.2rem, 6vw, 3.4rem);
+        margin: 0 0 1rem;
+        font-size: clamp(2.4rem, 7vw, 3.8rem);
         font-weight: 800;
-        letter-spacing: -0.02em;
-        line-height: 1.1;
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+      }
+      h1 span {
+        color: var(--accent);
       }
       .tagline {
         max-width: 40rem;
@@ -82,34 +109,125 @@
         font-size: 1.15rem;
       }
       h2 {
-        margin: 2.25rem 0 1rem;
-        font-size: 1.45rem;
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+        margin: 2.75rem 0 1.1rem;
+        color: var(--muted);
+        font-size: 0.85rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      h2::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
       }
       .editions {
         display: grid;
-        gap: 1.1rem;
+        gap: 1.25rem;
         margin: 0;
         padding: 0;
         list-style: none;
       }
+      /* The year's link stretches over its whole card; the card's other links sit above it. */
       .edition {
+        position: relative;
         display: grid;
-        grid-template-columns: 8.5rem 1fr;
-        gap: 1.5rem;
-        padding: 1.4rem 1.6rem;
+        grid-template-columns: 8rem 1fr;
+        gap: 1.75rem;
+        padding: 1.6rem 3.25rem 1.6rem 1.75rem;
         border: 1px solid var(--border);
-        border-radius: 12px;
+        border-radius: 16px;
         background: var(--card);
-        box-shadow: 0 1px 3px rgb(0 0 0 / 0.06);
+        box-shadow: var(--shadow);
+        transition:
+          transform 0.18s ease,
+          box-shadow 0.18s ease,
+          border-color 0.18s ease;
+      }
+      .edition:hover {
+        border-color: var(--accent);
+        box-shadow: var(--shadow-hover);
+        transform: translateY(-2px);
       }
       .edition.upcoming {
         border-color: var(--upcoming);
-        box-shadow: 0 0 0 1px var(--upcoming);
+        box-shadow:
+          0 0 0 1px var(--upcoming),
+          var(--shadow);
+        background: linear-gradient(135deg, var(--upcoming-soft), var(--card) 55%);
+      }
+      .edition.upcoming:hover {
+        box-shadow:
+          0 0 0 1px var(--upcoming),
+          var(--shadow-hover);
+      }
+      .edition:has(.card-link:focus-visible) {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .edition,
+        .edition:hover {
+          transform: none;
+          transition: none;
+        }
+      }
+      .go {
+        position: absolute;
+        top: 1.3rem;
+        right: 1.3rem;
+        width: 1.25rem;
+        height: 1.25rem;
+        color: var(--muted);
+        transition:
+          color 0.18s ease,
+          transform 0.18s ease;
+      }
+      .edition:hover .go {
+        color: var(--accent);
+        transform: translate(2px, -2px);
+      }
+      .card-link {
+        color: inherit;
+        text-decoration: none;
+      }
+      .card-link:focus-visible {
+        outline: none;
+      }
+      .card-link::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+      }
+      .edition a:not(.card-link) {
+        position: relative;
+        z-index: 1;
+      }
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
       }
       .year {
         display: flex;
         flex-direction: column;
-        gap: 0.2rem;
+        gap: 0.25rem;
+      }
+      .logo {
+        display: block;
+        width: 6.5rem;
+        height: 6.5rem;
+        margin-bottom: 0.6rem;
+        border-radius: 14px;
+        object-fit: cover;
       }
       .year strong {
         color: var(--accent);
@@ -120,15 +238,15 @@
       }
       .year span {
         color: var(--muted);
-        font-size: 0.82rem;
+        font-size: 0.8rem;
         font-weight: 700;
         letter-spacing: 0.08em;
         text-transform: uppercase;
       }
       .year .badge {
         align-self: flex-start;
-        margin-top: 0.35rem;
-        padding: 0.1rem 0.55rem;
+        margin-top: 0.4rem;
+        padding: 0.15rem 0.6rem;
         border-radius: 999px;
         background: var(--upcoming-soft);
         color: var(--upcoming);
@@ -138,16 +256,19 @@
         margin: 0 0 0.75rem;
       }
       .when {
+        font-size: 1.05rem;
         font-weight: 700;
       }
       .facts {
         display: grid;
-        gap: 0.45rem;
-        margin: 0.9rem 0;
+        gap: 0.6rem;
+        margin: 1.1rem 0 0;
+        padding-top: 1rem;
+        border-top: 1px dashed var(--border);
       }
       .facts dt {
         color: var(--muted);
-        font-size: 0.74rem;
+        font-size: 0.72rem;
         font-weight: 700;
         letter-spacing: 0.08em;
         text-transform: uppercase;
@@ -155,57 +276,91 @@
       .facts dd {
         margin: 0.1rem 0 0;
       }
-      .visit {
-        font-weight: 700;
-      }
       .projects {
-        padding: 1.4rem 1.6rem;
+        padding: 1.6rem 1.75rem;
         border: 1px solid var(--border);
-        border-radius: 12px;
+        border-radius: 16px;
         background: var(--card);
+        box-shadow: var(--shadow);
       }
       .projects p {
         margin-top: 0;
+        color: var(--muted);
       }
       .projects ul {
-        columns: 2 18rem;
-        column-gap: 2rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
         margin: 0;
-        padding-left: 1.2rem;
+        padding: 0;
+        list-style: none;
       }
       .projects li {
-        margin-bottom: 0.4rem;
-        break-inside: avoid;
+        padding: 0.35rem 0.85rem;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        font-size: 0.92rem;
       }
       footer {
-        margin-top: 2.5rem;
-        padding-top: 1.5rem;
-        padding-bottom: 2.5rem;
+        margin-top: 3rem;
+        padding-top: 2rem;
+        padding-bottom: 3rem;
         border-top: 1px solid var(--border);
         color: var(--muted);
         font-size: 0.9rem;
         text-align: center;
       }
       footer p {
-        margin: 0 0 0.4rem;
+        margin: 0 0 0.6rem;
+      }
+      .cta {
+        display: inline-block;
+        margin-bottom: 0.9rem;
+        padding: 0.6rem 1.3rem;
+        border-radius: 999px;
+        background: var(--accent);
+        color: var(--card);
+        font-size: 1rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: filter 0.18s ease;
+      }
+      .cta:hover {
+        filter: brightness(1.1);
+      }
+      .cta:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
       }
       @media (max-width: 640px) {
         .edition {
           grid-template-columns: 1fr;
-          gap: 0.75rem;
+          gap: 0.9rem;
+          padding: 1.3rem 1.3rem 1.4rem;
         }
         .year {
           flex-direction: row;
           flex-wrap: wrap;
-          align-items: baseline;
-          gap: 0.75rem;
+          align-items: center;
+          column-gap: 0.75rem;
+        }
+        .logo {
+          width: 3.5rem;
+          height: 3.5rem;
+          margin: 0;
+          border-radius: 10px;
+        }
+        .year .badge {
+          align-self: center;
+          margin-top: 0;
         }
       }
     </style>
   </head>
   <body>
     <header>
-      <h1>Pre-COSYNE Brainhack</h1>
+      <p class="eyebrow">Since 2024 · the two days before COSYNE</p>
+      <h1>Pre-COSYNE <span>Brainhack</span></h1>
       <p class="tagline">
         Two days of hacking and learning on open tools for computational and systems neuroscience, right before the
         <a href="https://www.cosyne.org/">COSYNE conference</a>.
@@ -216,8 +371,9 @@
       <h2>Upcoming</h2>
       <ol class="editions">
         <li class="edition upcoming">
+          <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
           <div class="year">
-            <strong>2027</strong>
+            <strong><a class="card-link" href="/hackathon2027/" target="_blank" rel="noopener">2027<span class="visually-hidden"> site (opens in a new tab)</span></a></strong>
             <span>Montréal</span>
             <span class="badge">Upcoming</span>
           </div>
@@ -238,7 +394,6 @@
                 </dd>
               </div>
             </dl>
-            <a class="visit" href="/hackathon2027/">Visit the 2027 site</a>
           </div>
         </li>
       </ol>
@@ -246,8 +401,10 @@
       <h2>Past events</h2>
       <ol class="editions">
         <li class="edition">
+          <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
           <div class="year">
-            <strong>2026</strong>
+            <img class="logo" src="assets/logos/2026.webp" alt="" width="104" height="104" />
+            <strong><a class="card-link" href="/hackathon2026/" target="_blank" rel="noopener">2026<span class="visually-hidden"> site (opens in a new tab)</span></a></strong>
             <span>Lisbon</span>
           </div>
           <div>
@@ -272,13 +429,14 @@
                 </dd>
               </div>
             </dl>
-            <a class="visit" href="/hackathon2026/">Visit the 2026 site</a>
           </div>
         </li>
 
         <li class="edition">
+          <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
           <div class="year">
-            <strong>2025</strong>
+            <img class="logo" src="assets/logos/2025.webp" alt="" width="104" height="104" />
+            <strong><a class="card-link" href="/hackathon2025/" target="_blank" rel="noopener">2025<span class="visually-hidden"> site (opens in a new tab)</span></a></strong>
             <span>Montréal</span>
           </div>
           <div>
@@ -299,13 +457,14 @@
                 <dd>Elnaz Alikarami, Florian Rau, Gaëlle Chapuis, Guillaume Viejo, Olivier Winter and Ryan Ly</dd>
               </div>
             </dl>
-            <a class="visit" href="/hackathon2025/">Visit the 2025 site</a>
           </div>
         </li>
 
         <li class="edition">
+          <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
           <div class="year">
-            <strong>2024</strong>
+            <img class="logo" src="assets/logos/2024.webp" alt="" width="104" height="104" />
+            <strong><a class="card-link" href="/hackathon2024/" target="_blank" rel="noopener">2024<span class="visually-hidden"> site (opens in a new tab)</span></a></strong>
             <span>Lisbon</span>
           </div>
           <div>
@@ -324,7 +483,6 @@
                 <dd>Florian Rau, Gaëlle Chapuis, Olivier Winter and Ryan Ly</dd>
               </div>
             </dl>
-            <a class="visit" href="/hackathon2024/">Visit the 2024 site</a>
           </div>
         </li>
       </ol>
@@ -349,12 +507,13 @@
 
     <footer>
       <p>
-        Hear about the next one:
         <a
+          class="cta"
           href="https://docs.google.com/forms/d/e/1FAIpQLSdH_LikO1-7HiVcM-Utu9r_0GEWcSiuwcFLck7f9zZgKC9OOw/viewform?usp=sf_link"
-          >join the mailing list</a
-        >.
+          >Join the mailing list</a
+        >
       </p>
+      <p>Hear about the next one first.</p>
       <p>The Pre-COSYNE Brainhack is not an official part of the COSYNE conference.</p>
     </footer>
   </body>
