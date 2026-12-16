@@ -1,0 +1,69 @@
+name: Production check
+
+# Every day, checks the live site, which can break with no commit here: a deploy that did not happen,
+# a logo that stopped loading, an edition's site that went away, an outside link that moved or died.
+# A failure opens an issue assigned to the maintainer, or comments on the one already open, and
+# GitHub emails them either way; the first passing run closes it.
+
+on:
+  schedule:
+    # Daily at 13:23 UTC (08:23 in Montréal, 09:23 in summer).
+    - cron: "23 13 * * *"
+  pull_request:
+    paths:
+      - .github/scripts/check_site.py
+      - .github/workflows/production-check.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: production-check-${{ github.ref }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      # Who the report is assigned to, and so who GitHub emails: the repository variable
+      # PRODUCTION_CHECK_ASSIGNEE when set, otherwise the maintainer.
+      ASSIGNEE: ${{ vars.PRODUCTION_CHECK_ASSIGNEE || 'CodyCBakerPhD' }}
+      LABEL: production-check
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Check the live site
+        run: python3 -I .github/scripts/check_site.py https://pre-cosyne-brainhack.github.io/
+
+      # A pull request only tests the check itself; reports come from the scheduled and manual runs.
+      - name: Report the failure
+        if: failure() && github.event_name != 'pull_request'
+        run: |
+          gh label create "$LABEL" --repo "$GITHUB_REPOSITORY" --color B60205 \
+            --description "The live site failed its daily check" --force
+          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --label "$LABEL" --state open --json number --jq '.[0].number // empty')
+          if [[ -n "$open" ]]; then
+            gh issue comment "$open" --repo "$GITHUB_REPOSITORY" \
+              --body "Still failing on $(date -u +%Y-%m-%d): [this run]($RUN_URL)."
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --label "$LABEL" --assignee "$ASSIGNEE" \
+              --title "The live site failed its daily check" \
+              --body "The daily check of https://pre-cosyne-brainhack.github.io/ failed on $(date -u +%Y-%m-%d).
+
+          See [the run]($RUN_URL) for which URL failed and why.
+          This issue closes itself when a later run passes."
+          fi
+
+      - name: Close a resolved report
+        if: success() && github.event_name != 'pull_request'
+        run: |
+          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --label "$LABEL" --state open --json number --jq '.[0].number // empty')
+          if [[ -n "$open" ]]; then
+            gh issue close "$open" --repo "$GITHUB_REPOSITORY" \
+              --comment "Passing again on $(date -u +%Y-%m-%d): [this run]($RUN_URL)."
+          fi

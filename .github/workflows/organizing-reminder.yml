@@ -1,0 +1,37 @@
+name: Organizing reminder
+
+# Every October 15, emails the organizers' account (the MAIL_USERNAME secret) to start organizing the
+# next Brainhack: two months earlier than planning for the 2027 edition began, in mid-December 2026.
+# See https://github.com/pre-cosyne-brainhack/hackathon2027/issues/16.
+
+on:
+  schedule:
+    # October 15 at 13:00 UTC (09:00 in Montréal).
+    - cron: "0 13 15 10 *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Email the organizers
+        uses: dawidd6/action-send-mail@v24
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          secure: true
+          username: ${{ secrets.MAIL_USERNAME }}
+          password: ${{ secrets.MAIL_PASSWORD }}
+          from: Pre-COSYNE Brainhack <${{ secrets.MAIL_USERNAME }}>
+          to: ${{ secrets.MAIL_USERNAME }}
+          subject: Time to start organizing the next Pre-COSYNE Brainhack
+          body: |
+            This is the yearly reminder, sent automatically on October 15, to start organizing next year's Pre-COSYNE Brainhack.
+
+            Planning for the 2027 edition began in mid-December 2026, which left little lead time, so planning now starts two months earlier: venue, dates, the edition's website repository and applications.
+
+            Background: https://github.com/pre-cosyne-brainhack/hackathon2027/issues/16
+            Sent by: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
