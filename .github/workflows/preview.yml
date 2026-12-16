@@ -1,0 +1,36 @@
+name: Deploy PR preview
+
+on:
+  pull_request:
+    types:
+      - opened
+      - reopened
+      - synchronize
+      - closed
+
+concurrency: preview-${{ github.ref }}
+
+jobs:
+  deploy-preview:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Collect the site
+        if: github.event.action != 'closed'
+        run: |
+          mkdir _site
+          git archive HEAD | tar -x -C _site --exclude .github
+          touch _site/.nojekyll
+
+      - name: Deploy preview
+        uses: rossjrw/pr-preview-action@v1
+        with:
+          source-dir: _site
+          preview-branch: gh-pages
+          # The organization's root site, which the gh-pages branch serves once Pages points at it.
+          pages-base-url: pre-cosyne-brainhack.github.io
