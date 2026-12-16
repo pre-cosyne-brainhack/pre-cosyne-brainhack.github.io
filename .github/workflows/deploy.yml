@@ -1,0 +1,35 @@
+name: Deploy to GitHub Pages
+
+# The site is this repository's own files, published to the gh-pages branch rather than served from
+# main, so that pull requests can be previewed beside it (see preview.yml).
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency: gh-pages-main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Collect the site
+        run: |
+          mkdir _site
+          git archive HEAD | tar -x -C _site --exclude .github
+          touch _site/.nojekyll
+
+      - name: Deploy
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: _site
+          branch: gh-pages
+          # Keep PR previews (managed by preview.yml) intact.
+          clean-exclude: pr-preview/
+          force: false
