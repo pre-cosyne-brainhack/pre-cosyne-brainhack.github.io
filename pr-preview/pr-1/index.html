@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pre-COSYNE Brainhack</title>
+    <meta
+      name="description"
+      content="The Pre-COSYNE Brainhack: two days of hacking and learning on open tools for computational and systems neuroscience, right before COSYNE. Every edition, from Lisbon 2024 to Montréal 2027."
+    />
+    <link rel="canonical" href="https://pre-cosyne-brainhack.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Pre-COSYNE Brainhack" />
+    <meta
+      property="og:description"
+      content="Two days of hacking and learning on open tools for computational and systems neuroscience, right before COSYNE."
+    />
+    <meta property="og:url" content="https://pre-cosyne-brainhack.github.io/" />
+    <style>
+      /* The palette of the 2027 site (the BBQS web-app template's tokens), light by default and dark
+         when the visitor's system asks for it. */
+      :root {
+        --bg: #f6f7fb;
+        --card: #ffffff;
+        --text: #1c2333;
+        --muted: #5b6478;
+        --border: #dde1ec;
+        --accent: #4f46e5;
+        --upcoming: #15803d;
+        --upcoming-soft: #e9f9ef;
+        --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #12141c;
+          --card: #1b1f2c;
+          --text: #e8eaf2;
+          --muted: #9aa3b8;
+          --border: #2c3245;
+          --accent: #818cf8;
+          --upcoming: #4ade80;
+          --upcoming-soft: #16321f;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font);
+        line-height: 1.55;
+      }
+      a {
+        color: var(--accent);
+      }
+      header,
+      main,
+      footer {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 0 1rem;
+      }
+      header {
+        padding-top: 3.5rem;
+        padding-bottom: 1.5rem;
+        text-align: center;
+      }
+      h1 {
+        margin: 0 0 0.75rem;
+        font-size: clamp(2.2rem, 6vw, 3.4rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+      }
+      .tagline {
+        max-width: 40rem;
+        margin: 0 auto;
+        color: var(--muted);
+        font-size: 1.15rem;
+      }
+      h2 {
+        margin: 2.25rem 0 1rem;
+        font-size: 1.45rem;
+      }
+      .editions {
+        display: grid;
+        gap: 1.1rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .edition {
+        display: grid;
+        grid-template-columns: 8.5rem 1fr;
+        gap: 1.5rem;
+        padding: 1.4rem 1.6rem;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--card);
+        box-shadow: 0 1px 3px rgb(0 0 0 / 0.06);
+      }
+      .edition.upcoming {
+        border-color: var(--upcoming);
+        box-shadow: 0 0 0 1px var(--upcoming);
+      }
+      .year {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+      .year strong {
+        color: var(--accent);
+        font-size: 2.3rem;
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.02em;
+      }
+      .year span {
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .year .badge {
+        align-self: flex-start;
+        margin-top: 0.35rem;
+        padding: 0.1rem 0.55rem;
+        border-radius: 999px;
+        background: var(--upcoming-soft);
+        color: var(--upcoming);
+        letter-spacing: 0.04em;
+      }
+      .edition p {
+        margin: 0 0 0.75rem;
+      }
+      .when {
+        font-weight: 700;
+      }
+      .facts {
+        display: grid;
+        gap: 0.45rem;
+        margin: 0.9rem 0;
+      }
+      .facts dt {
+        color: var(--muted);
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .facts dd {
+        margin: 0.1rem 0 0;
+      }
+      .visit {
+        font-weight: 700;
+      }
+      .projects {
+        padding: 1.4rem 1.6rem;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--card);
+      }
+      .projects p {
+        margin-top: 0;
+      }
+      .projects ul {
+        columns: 2 18rem;
+        column-gap: 2rem;
+        margin: 0;
+        padding-left: 1.2rem;
+      }
+      .projects li {
+        margin-bottom: 0.4rem;
+        break-inside: avoid;
+      }
+      footer {
+        margin-top: 2.5rem;
+        padding-top: 1.5rem;
+        padding-bottom: 2.5rem;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.9rem;
+        text-align: center;
+      }
+      footer p {
+        margin: 0 0 0.4rem;
+      }
+      @media (max-width: 640px) {
+        .edition {
+          grid-template-columns: 1fr;
+          gap: 0.75rem;
+        }
+        .year {
+          flex-direction: row;
+          flex-wrap: wrap;
+          align-items: baseline;
+          gap: 0.75rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Pre-COSYNE Brainhack</h1>
+      <p class="tagline">
+        Two days of hacking and learning on open tools for computational and systems neuroscience, right before the
+        <a href="https://www.cosyne.org/">COSYNE conference</a>.
+      </p>
+    </header>
+
+    <main>
+      <h2>Upcoming</h2>
+      <ol class="editions">
+        <li class="edition upcoming">
+          <div class="year">
+            <strong>2027</strong>
+            <span>Montréal</span>
+            <span class="badge">Upcoming</span>
+          </div>
+          <div>
+            <p class="when">March 9–10, 2027 · Mila – Quebec AI Institute, Montréal, Canada</p>
+            <p>
+              Two tracks: open hacking on projects of your choosing, or hands-on training in deep learning on neural
+              data with torch_brain, led by its developers. Everyone starts together with a short introduction to
+              DataLad and the STAMPED principles, for keeping track of every step from data to results.
+            </p>
+            <dl class="facts">
+              <div>
+                <dt>Organizers</dt>
+                <dd>
+                  The <a href="https://centerforopenneuroscience.org">Center for Open Neuroscience</a> and the
+                  <a href="https://github.com/neuro-galaxy/torch_brain">torch_brain</a> team, hosted by
+                  <a href="https://mila.quebec/en">Mila</a>
+                </dd>
+              </div>
+            </dl>
+            <a class="visit" href="/hackathon2027/">Visit the 2027 site</a>
+          </div>
+        </li>
+      </ol>
+
+      <h2>Past events</h2>
+      <ol class="editions">
+        <li class="edition">
+          <div class="year">
+            <strong>2026</strong>
+            <span>Lisbon</span>
+          </div>
+          <div>
+            <p class="when">March 10–11, 2026 · Champalimaud Foundation, Lisbon, Portugal</p>
+            <p>
+              The 2026 edition centered on reproducibility in interpreting systems neuroscience data, inspired by
+              <a href="https://mchini.github.io/con2phys/">CON²PHYS</a> (CONceptual CONsistency in electroPHYSiology).
+              Teams of three to four analyzed the same electrophysiology dataset to answer deliberately underspecified
+              multiple-choice questions, then compared how and why their answers differed. Research software engineers
+              gave short talks on making analyses more reproducible.
+            </p>
+            <dl class="facts">
+              <div>
+                <dt>Sponsors</dt>
+                <dd>The International Brain Laboratory, supported by the Wellcome Trust and the Simons Foundation</dd>
+              </div>
+              <div>
+                <dt>Organizers</dt>
+                <dd>
+                  Deying Song, Elnaz Alikarami, Florian Rau, Gaëlle Chapuis, Guillaume Viejo, Mattia Chini, Irina
+                  Pochinok, Olivier Winter and Ryan Ly
+                </dd>
+              </div>
+            </dl>
+            <a class="visit" href="/hackathon2026/">Visit the 2026 site</a>
+          </div>
+        </li>
+
+        <li class="edition">
+          <div class="year">
+            <strong>2025</strong>
+            <span>Montréal</span>
+          </div>
+          <div>
+            <p class="when">March 25–26, 2025 · Mila, Montréal, Canada</p>
+            <p>
+              Hosted by Mila, the 2025 edition tried a new format: participants were matched into teams of two or three
+              by shared scientific and technical interests, balancing newer and more experienced programmers, and each
+              team chose its project before arriving. A speed-networking session and an unconference ran alongside the
+              hacking.
+            </p>
+            <dl class="facts">
+              <div>
+                <dt>Sponsors</dt>
+                <dd>The International Brain Laboratory, the Simons Foundation and Mila</dd>
+              </div>
+              <div>
+                <dt>Organizers</dt>
+                <dd>Elnaz Alikarami, Florian Rau, Gaëlle Chapuis, Guillaume Viejo, Olivier Winter and Ryan Ly</dd>
+              </div>
+            </dl>
+            <a class="visit" href="/hackathon2025/">Visit the 2025 site</a>
+          </div>
+        </li>
+
+        <li class="edition">
+          <div class="year">
+            <strong>2024</strong>
+            <span>Lisbon</span>
+          </div>
+          <div>
+            <p class="when">February 27–28, 2024 · Champalimaud Centre for the Unknown, Lisbon, Portugal</p>
+            <p>
+              Two days of hacking on projects of the participants' choosing, opened by project pitches and closed by
+              project presentations, with an unconference session in between.
+            </p>
+            <dl class="facts">
+              <div>
+                <dt>Sponsors</dt>
+                <dd>The Simons Foundation and its Flatiron Institute</dd>
+              </div>
+              <div>
+                <dt>Organizers</dt>
+                <dd>Florian Rau, Gaëlle Chapuis, Olivier Winter and Ryan Ly</dd>
+              </div>
+            </dl>
+            <a class="visit" href="/hackathon2024/">Visit the 2024 site</a>
+          </div>
+        </li>
+      </ol>
+
+      <h2>Past projects</h2>
+      <section class="projects" aria-label="Past projects">
+        <p>Participants have hacked on, among other things:</p>
+        <ul>
+          <li>benchmarking spike sorting methods</li>
+          <li>codecs for multiphoton imaging</li>
+          <li>GPU acceleration for Pynapple</li>
+          <li>SLEAP and NWB integration</li>
+          <li>compressing, denoising and fingerprinting ephys waveforms with singular spectrum analysis</li>
+          <li>integrating RasterVis with figurl and NWB</li>
+          <li>simulating the whole fly brain from its connectome</li>
+          <li>storing AIND metadata in NWB files</li>
+          <li>two-photon data visualization in Neurosift</li>
+          <li>judging which bakery makes the best pastéis de nata</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Hear about the next one:
+        <a
+          href="https://docs.google.com/forms/d/e/1FAIpQLSdH_LikO1-7HiVcM-Utu9r_0GEWcSiuwcFLck7f9zZgKC9OOw/viewform?usp=sf_link"
+          >join the mailing list</a
+        >.
+      </p>
+      <p>The Pre-COSYNE Brainhack is not an official part of the COSYNE conference.</p>
+    </footer>
+  </body>
+</html>
