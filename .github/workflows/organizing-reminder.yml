@@ -1,7 +1,8 @@
 name: Organizing reminder
 
 # Every October 15, emails the organizers (the REMINDER_RECIPIENTS secret, a comma-separated list of
-# addresses, or else the MAIL_USERNAME account) to start organizing the next Brainhack: two months earlier than planning for the 2027 edition began, in mid-December 2026.
+# addresses, or else the MAIL_USERNAME account) to start organizing the next Brainhack: two months
+# earlier than planning for the 2027 edition began, in mid-December 2026.
 # See https://github.com/pre-cosyne-brainhack/hackathon2027/issues/16.
 
 on:
