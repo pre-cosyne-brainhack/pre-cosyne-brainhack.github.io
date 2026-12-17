@@ -1,0 +1,3 @@
+# Requests review of the workflow files, Dependabot's GitHub Actions bumps included
+# (dependabot.yml no longer takes reviewers).
+/.github/ @CodyCBakerPhD
