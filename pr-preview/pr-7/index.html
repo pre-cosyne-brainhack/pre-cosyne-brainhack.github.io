@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pre-COSYNE Brainhack</title>
+    <meta
+      name="description"
+      content="The Pre-COSYNE Brainhack: two days of hacking and learning on open tools for computational and systems neuroscience, right before COSYNE. Every edition, from Lisbon 2024 to Montréal 2027."
+    />
+    <link rel="canonical" href="https://pre-cosyne-brainhack.github.io/" />
+    <link rel="icon" href="branding/logo-small.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Pre-COSYNE Brainhack" />
+    <meta
+      property="og:description"
+      content="Two days of hacking and learning on open tools for computational and systems neuroscience, right before COSYNE."
+    />
+    <meta property="og:url" content="https://pre-cosyne-brainhack.github.io/" />
+    <meta property="og:image" content="https://pre-cosyne-brainhack.github.io/branding/logo-avatar.png" />
+    <style>
+      /* The palette of the 2027 site (the BBQS web-app template's tokens), light by default and dark
+         when the visitor's system asks for it. */
+      :root {
+        --bg: #f6f7fb;
+        --card: #ffffff;
+        --text: #1c2333;
+        --muted: #5b6478;
+        --border: #dde1ec;
+        --accent: #4f46e5;
+        --accent-soft: #eef0ff;
+        --glow: rgb(79 70 229 / 0.14);
+        --shadow: 0 1px 2px rgb(16 24 40 / 0.05), 0 4px 12px rgb(16 24 40 / 0.05);
+        --shadow-hover: 0 2px 4px rgb(16 24 40 / 0.06), 0 14px 32px rgb(16 24 40 / 0.12);
+        --upcoming: #15803d;
+        --upcoming-soft: #e9f9ef;
+        --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #12141c;
+          --card: #1b1f2c;
+          --text: #e8eaf2;
+          --muted: #9aa3b8;
+          --border: #2c3245;
+          --accent: #818cf8;
+          --accent-soft: #232845;
+          --glow: rgb(129 140 248 / 0.16);
+          --shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+          --shadow-hover: 0 14px 32px rgb(0 0 0 / 0.45);
+          --upcoming: #4ade80;
+          --upcoming-soft: #16321f;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(60rem 28rem at 50% -8rem, var(--glow), transparent 70%),
+          var(--bg);
+        color: var(--text);
+        font-family: var(--font);
+        line-height: 1.6;
+      }
+      a {
+        color: var(--accent);
+        text-underline-offset: 0.15em;
+      }
+      header,
+      main,
+      footer {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 0 1.25rem;
+      }
+      header {
+        padding-top: 4.5rem;
+        padding-bottom: 2rem;
+        text-align: center;
+      }
+      .eyebrow {
+        display: inline-block;
+        margin: 0 0 1rem;
+        padding: 0.25rem 0.8rem;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--card);
+        color: var(--muted);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .brand {
+        display: block;
+        width: 9rem;
+        height: 9rem;
+        margin: 0 auto 1.25rem;
+      }
+      h1 {
+        margin: 0 0 1rem;
+        font-size: clamp(2.4rem, 7vw, 3.8rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+      }
+      h1 span {
+        color: var(--accent);
+      }
+      .tagline {
+        max-width: 40rem;
+        margin: 0 auto;
+        color: var(--muted);
+        font-size: 1.15rem;
+      }
+      h2 {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+        margin: 2.75rem 0 1.1rem;
+        color: var(--muted);
+        font-size: 0.85rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      h2::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+      .editions {
+        display: grid;
+        gap: 1.25rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      /* The year's link stretches over its whole card; the card's other links sit above it. */
+      .edition {
+        position: relative;
+        display: grid;
+        grid-template-columns: 8rem 1fr;
+        gap: 1.75rem;
+        padding: 1.6rem 3.25rem 1.6rem 1.75rem;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        background: var(--card);
+        box-shadow: var(--shadow);
+        transition:
+          transform 0.18s ease,
+          box-shadow 0.18s ease,
+          border-color 0.18s ease;
+      }
+      .edition:hover {
+        border-color: var(--accent);
+        box-shadow: var(--shadow-hover);
+        transform: translateY(-2px);
+      }
+      .edition.upcoming {
+        border-color: var(--upcoming);
+        box-shadow:
+          0 0 0 1px var(--upcoming),
+          var(--shadow);
+        background: linear-gradient(135deg, var(--upcoming-soft), var(--card) 55%);
+      }
+      .edition.upcoming:hover {
+        box-shadow:
+          0 0 0 1px var(--upcoming),
+          var(--shadow-hover);
+      }
+      .edition:has(.card-link:focus-visible) {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .edition,
+        .edition:hover {
+          transform: none;
+          transition: none;
+        }
+      }
+      .go {
+        position: absolute;
+        top: 1.3rem;
+        right: 1.3rem;
+        width: 1.25rem;
+        height: 1.25rem;
+        color: var(--muted);
+        transition:
+          color 0.18s ease,
+          transform 0.18s ease;
+      }
+      .edition:hover .go {
+        color: var(--accent);
+        transform: translate(2px, -2px);
+      }
+      .card-link {
+        color: inherit;
+        text-decoration: none;
+      }
+      .card-link:focus-visible {
+        outline: none;
+      }
+      .card-link::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+      }
+      .edition a:not(.card-link) {
+        position: relative;
+        z-index: 1;
+      }
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      .year {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+      .logo {
+        display: block;
+        width: 6.5rem;
+        height: 6.5rem;
+        margin-bottom: 0.6rem;
+        border-radius: 14px;
+        object-fit: cover;
+      }
+      .year strong {
+        color: var(--accent);
+        font-size: 2.3rem;
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.02em;
+      }
+      .year span {
+        color: var(--muted);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .year .badge {
+        align-self: flex-start;
+        margin-top: 0.4rem;
+        padding: 0.15rem 0.6rem;
+        border-radius: 999px;
+        background: var(--upcoming-soft);
+        color: var(--upcoming);
+        letter-spacing: 0.04em;
+      }
+      .edition p {
+        margin: 0 0 0.75rem;
+      }
+      .when {
+        font-size: 1.05rem;
+        font-weight: 700;
+      }
+      .facts {
+        display: grid;
+        gap: 0.6rem;
+        margin: 1.1rem 0 0;
+        padding-top: 1rem;
+        border-top: 1px dashed var(--border);
+      }
+      .facts dt {
+        color: var(--muted);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .facts dd {
+        margin: 0.1rem 0 0;
+      }
+      .projects {
+        padding: 1.6rem 1.75rem;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        background: var(--card);
+        box-shadow: var(--shadow);
+      }
+      .projects p {
+        margin-top: 0;
+        color: var(--muted);
+      }
+      .projects ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .projects li {
+        padding: 0.35rem 0.85rem;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        font-size: 0.92rem;
+      }
+      footer {
+        margin-top: 3rem;
+        padding-top: 2rem;
+        padding-bottom: 3rem;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.9rem;
+        text-align: center;
+      }
+      footer p {
+        margin: 0 0 0.6rem;
+      }
+      .cta {
+        display: inline-block;
+        margin-bottom: 0.9rem;
+        padding: 0.6rem 1.3rem;
+        border-radius: 999px;
+        background: var(--accent);
+        color: var(--card);
+        font-size: 1rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: filter 0.18s ease;
+      }
+      .cta:hover {
+        filter: brightness(1.1);
+      }
+      .cta:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+      }
+      @media (max-width: 640px) {
+        .edition {
+          grid-template-columns: 1fr;
+          gap: 0.9rem;
+          padding: 1.3rem 1.3rem 1.4rem;
+        }
+        .year {
+          flex-direction: row;
+          flex-wrap: wrap;
+          align-items: center;
+          column-gap: 0.75rem;
+        }
+        .logo {
+          width: 3.5rem;
+          height: 3.5rem;
+          margin: 0;
+          border-radius: 10px;
+        }
+        .year .badge {
+          align-self: center;
+          margin-top: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <picture>
+        <source srcset="branding/logo-dark.svg" media="(prefers-color-scheme: dark)" />
+        <img class="brand" src="branding/logo.svg" alt="" width="144" height="144" />
+      </picture>
+      <h1>Pre-COSYNE <span>Brainhack</span></h1>
+      <p class="tagline">
+        Two days of hacking and learning on open tools for computational and systems neuroscience, right before the
+        <a href="https://www.cosyne.org/">COSYNE conference</a>.
+      </p>
+    </header>
+
+    <main>
+      <h2>Upcoming</h2>
+      <ol class="editions">
+        <li class="edition upcoming">
+          <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+          <div class="year">
+            <img class="logo" src="assets/logos/2027.svg" alt="" width="104" height="104" />
+            <strong><a class="card-link" href="/hackathon2027/" target="_blank" rel="noopener">2027<span class="visually-hidden"> site (opens in a new tab)</span></a></strong>
+            <span>Montréal</span>
+            <span class="badge">Upcoming</span>
+          </div>
+          <div>
+            <p class="when">March 9–10, 2027 · Mila – Quebec AI Institute, Montréal, Canada</p>
+            <p>
+              Two tracks: open hacking on projects of your choosing, or hands-on training in deep learning on neural
+              data with torch_brain, led by its developers. Everyone starts together with a short introduction to
+              DataLad and the STAMPED principles, for keeping track of every step from data to results.
+            </p>
+            <dl class="facts">
+              <div>
+                <dt>Organizers</dt>
+                <dd>
+                  The <a href="https://centerforopenneuroscience.org">Center for Open Neuroscience</a> and the
+                  <a href="https://github.com/neuro-galaxy/torch_brain">torch_brain</a> team, hosted by
+                  <a href="https://mila.quebec/en">Mila</a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </li>
+      </ol>
+
+      <h2>Past events</h2>
+      <ol class="editions">
+        <li class="edition">
+          <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+          <div class="year">
+            <img class="logo" src="assets/logos/2026.webp" alt="" width="104" height="104" />
+            <strong><a class="card-link" href="/hackathon2026/" target="_blank" rel="noopener">2026<span class="visually-hidden"> site (opens in a new tab)</span></a></strong>
+            <span>Lisbon</span>
+          </div>
+          <div>
+            <p class="when">March 10–11, 2026 · Champalimaud Foundation, Lisbon, Portugal</p>
+            <p>
+              The 2026 edition centered on reproducibility in interpreting systems neuroscience data, inspired by
+              <a href="https://mchini.github.io/con2phys/">CON²PHYS</a> (CONceptual CONsistency in electroPHYSiology).
+              Teams of three to four analyzed the same electrophysiology dataset to answer deliberately underspecified
+              multiple-choice questions, then compared how and why their answers differed. Research software engineers
+              gave short talks on making analyses more reproducible.
+            </p>
+            <dl class="facts">
+              <div>
+                <dt>Sponsors</dt>
+                <dd>The International Brain Laboratory, supported by the Wellcome Trust and the Simons Foundation</dd>
+              </div>
+              <div>
+                <dt>Organizers</dt>
+                <dd>
+                  Deying Song, Elnaz Alikarami, Florian Rau, Gaëlle Chapuis, Guillaume Viejo, Mattia Chini, Irina
+                  Pochinok, Olivier Winter and Ryan Ly
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </li>
+
+        <li class="edition">
+          <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+          <div class="year">
+            <img class="logo" src="assets/logos/2025.webp" alt="" width="104" height="104" />
+            <strong><a class="card-link" href="/hackathon2025/" target="_blank" rel="noopener">2025<span class="visually-hidden"> site (opens in a new tab)</span></a></strong>
+            <span>Montréal</span>
+          </div>
+          <div>
+            <p class="when">March 25–26, 2025 · Mila, Montréal, Canada</p>
+            <p>
+              Hosted by Mila, the 2025 edition expanded to 31 research software engineers and scientists at all
+              levels who hacked together on projects ranging from benchmarking RL models with neural data, to using
+              LLMs to create notebooks for open data and adding published image models to plenoptic. A
+              speed-networking session and an unconference ran alongside the hacking.
+            </p>
+            <dl class="facts">
+              <div>
+                <dt>Sponsors</dt>
+                <dd>The International Brain Laboratory, the Simons Foundation and Mila</dd>
+              </div>
+              <div>
+                <dt>Organizers</dt>
+                <dd>Elnaz Alikarami, Florian Rau, Gaëlle Chapuis, Guillaume Viejo, Olivier Winter and Ryan Ly</dd>
+              </div>
+            </dl>
+          </div>
+        </li>
+
+        <li class="edition">
+          <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+          <div class="year">
+            <img class="logo" src="assets/logos/2024.webp" alt="" width="104" height="104" />
+            <strong><a class="card-link" href="/hackathon2024/" target="_blank" rel="noopener">2024<span class="visually-hidden"> site (opens in a new tab)</span></a></strong>
+            <span>Lisbon</span>
+          </div>
+          <div>
+            <p class="when">February 27–28, 2024 · Champalimaud Centre for the Unknown, Lisbon, Portugal</p>
+            <p>
+              Two days of hacking on projects of the participants' choosing, opened by project pitches and closed by
+              project presentations, with an unconference session in between.
+            </p>
+            <dl class="facts">
+              <div>
+                <dt>Sponsors</dt>
+                <dd>The Simons Foundation and its Flatiron Institute</dd>
+              </div>
+              <div>
+                <dt>Organizers</dt>
+                <dd>Florian Rau, Gaëlle Chapuis, Olivier Winter and Ryan Ly</dd>
+              </div>
+            </dl>
+          </div>
+        </li>
+      </ol>
+
+      <h2>Past projects</h2>
+      <section class="projects" aria-label="Past projects">
+        <p>Participants have hacked on, among other things:</p>
+        <ul>
+          <li>benchmarking spike sorting methods</li>
+          <li>codecs for multiphoton imaging</li>
+          <li>GPU acceleration for Pynapple</li>
+          <li>SLEAP and NWB integration</li>
+          <li>compressing, denoising and fingerprinting ephys waveforms with singular spectrum analysis</li>
+          <li>integrating RasterVis with figurl and NWB</li>
+          <li>simulating the whole fly brain from its connectome</li>
+          <li>storing AIND metadata in NWB files</li>
+          <li>two-photon data visualization in Neurosift</li>
+          <li>judging which bakery makes the best pastéis de nata</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        <a
+          class="cta"
+          href="https://docs.google.com/forms/d/e/1FAIpQLSdH_LikO1-7HiVcM-Utu9r_0GEWcSiuwcFLck7f9zZgKC9OOw/viewform?usp=sf_link"
+          >Join the mailing list</a
+        >
+      </p>
+      <p>Hear about the next one first.</p>
+      <p>The Pre-COSYNE Brainhack is not an official part of the COSYNE conference.</p>
+    </footer>
+  </body>
+</html>
