@@ -9,6 +9,7 @@
       content="The Pre-COSYNE Brainhack: two days of hacking and learning on open tools for computational and systems neuroscience, right before COSYNE. Every edition, from Lisbon 2024 to Montréal 2027."
     />
     <link rel="canonical" href="https://pre-cosyne-brainhack.github.io/" />
+    <link rel="icon" href="branding/logo-small.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Pre-COSYNE Brainhack" />
     <meta
@@ -16,6 +17,7 @@
       content="Two days of hacking and learning on open tools for computational and systems neuroscience, right before COSYNE."
     />
     <meta property="og:url" content="https://pre-cosyne-brainhack.github.io/" />
+    <meta property="og:image" content="https://pre-cosyne-brainhack.github.io/branding/logo-avatar.png" />
     <style>
       /* The palette of the 2027 site (the BBQS web-app template's tokens), light by default and dark
          when the visitor's system asks for it. */
@@ -91,6 +93,12 @@
         font-weight: 700;
         letter-spacing: 0.08em;
         text-transform: uppercase;
+      }
+      .brand {
+        display: block;
+        width: 9rem;
+        height: 9rem;
+        margin: 0 auto 1.25rem;
       }
       h1 {
         margin: 0 0 1rem;
@@ -359,6 +367,10 @@
   </head>
   <body>
     <header>
+      <picture>
+        <source srcset="branding/logo-dark.svg" media="(prefers-color-scheme: dark)" />
+        <img class="brand" src="branding/logo.svg" alt="" width="144" height="144" />
+      </picture>
       <h1>Pre-COSYNE <span>Brainhack</span></h1>
       <p class="tagline">
         Two days of hacking and learning on open tools for computational and systems neuroscience, right before the
