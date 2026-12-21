@@ -5,7 +5,7 @@ Work through it for each new edition of the Pre-COSYNE Brainhack.
 
 - [ ] Agree on who leads the organizing this year, and who stays on as an advisor.
 - [ ] Settle the dates (the two days just before COSYNE) and the venue.
-- [ ] Notify the COSYNE Executive Committee, using the letter below, before sending them any announcement.
+- [ ] Notify the COSYNE Executive Committee, using the letter example/template below, before sending them any announcement.
 - [ ] Create the edition's website repository and add the edition to this site's index.
 - [ ] Open applications.
 
