@@ -34,5 +34,7 @@ jobs:
 
             Planning for the 2027 edition began in mid-December 2026, which left little lead time, so planning now starts two months earlier: venue, dates, the edition's website repository and applications.
 
+            First step: notify the executive committee that planning for next year's edition is starting.
+
             Background: https://github.com/pre-cosyne-brainhack/hackathon2027/issues/16
             Sent by: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
