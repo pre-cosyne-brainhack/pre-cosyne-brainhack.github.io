@@ -32,7 +32,7 @@ jobs:
       # A pull request only tests the check itself; emails come from the scheduled and manual runs.
       - name: Email the failure
         if: failure() && github.event_name != 'pull_request'
-        uses: dawidd6/action-send-mail@v24
+        uses: dawidd6/action-send-mail@v25
         with:
           server_address: smtp.gmail.com
           server_port: 465
